@@ -11,8 +11,3 @@
     2. learner选定一个提案的前提是该提案被半数以上的acceptor批准。
     learner获取提案分几种方式，acceptor在批准提案后可以主动将提案内容发送给所有learner选定（不考虑拜占庭问题），或者acceptor可以将批准后的提案发送给主learner，由主learner选定后，再发送给其他learner。为了防止主learner宕掉，可以将主learner范围扩大，形成主learner集群，集群中任意一个learner都可以在选定提案之后将提案发送给其他learner。
     3. proposer在发起二阶段请求之前，可能需要learn已经选定或者批准的最大提案编号以及相关提案内容。
-    
-    
-    
-
-
