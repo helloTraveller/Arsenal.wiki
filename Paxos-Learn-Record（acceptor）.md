@@ -4,7 +4,6 @@
 * Paxos描述
     Paxos算法模型由三类角色组成：proposer，acceptor， learner
     proposer提出提案，acceptor认证提案，learner根据所有acceptor对提案的结果，当超过半数acceptor接受提案，则提案通过。  
-  
     1. proposer和acceptor之间采用二阶段提交协议，分prepare阶段和accept阶段。
     proposer向acceptor发起提案编号为n的prepare请求，在收到prepare请求，acceptor会做出相应响应，如果acceptor已经接受过大于编号为N的请求，acceptor会忽略这个请求。如果acceptor之前有批准过提案，则返回所批准过的最大编号提案的value内容。否则响应中不包含任何提案内容。
     当proposer收到超半数acceptor的prepare响应，则proposer产生accept请求[N,Vn],当超半数prepare响应返回相同提案value内容，则Vn=value，当超半数响应中不包含任何提案，则Vn可以是proposer本次想提交的任何内容。（）
